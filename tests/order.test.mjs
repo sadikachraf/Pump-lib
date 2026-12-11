@@ -30,7 +30,7 @@ test('prepares a COD order with stable ID, authoritative value, and attribution 
   const second = prepareOrder(validInput, new Date('2026-10-13T10:00:00.000Z'));
   assert.equal(first.orderId, second.orderId);
   assert.equal(first.orderId, createOrderId(validInput.idempotency_key));
-  assert.equal(first.orderTotal, 345);
+  assert.equal(first.orderTotal, 399);
   assert.match(first.sheetPayload.notes, /^Customer note \|/);
   assert.match(first.sheetPayload.notes, /Platform=Google Ads/);
   assert.match(first.sheetPayload.notes, /utm_campaign=demand-gen/);
@@ -53,7 +53,7 @@ test('classifies Meta, Snapchat, Direct, and Unknown without disturbing click ID
 
 test('adds the deployed upsell price to the authoritative order total', () => {
   const order = prepareOrder({ ...validInput, package_id: 2, upsell: true }, new Date());
-  assert.equal(order.orderTotal, 848);
+  assert.equal(order.orderTotal, 898);
   assert.equal(order.quantity, 3);
 });
 

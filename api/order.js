@@ -3,8 +3,8 @@ import { createHash } from 'node:crypto';
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzfZDgIcM8TmzY9XgFE349EM4yMcE0U3TB70NpiXP_fF7RMUYxPxLIwKW_4Qg8m4XJc/exec';
 const UPSELL_PRICES = new Set([249, 254]);
 const PACKAGES = {
-  1: { sku: 'AS41600', offer: 'قطعة واحدة', price: 345, quantity: 1 },
-  2: { sku: 'AS41600', offer: 'عرض قطعتين', price: 599, quantity: 2 },
+  1: { sku: 'AS41600', offer: 'قطعة واحدة', price: 399, quantity: 1 },
+  2: { sku: 'AS41600', offer: 'عرض قطعتين', price: 649, quantity: 2 },
   3: { sku: 'AS41600', offer: 'عرض 3 قطع', price: 849, quantity: 3 }
 };
 const ATTRIBUTION_KEYS = [

@@ -98,7 +98,7 @@ function validPayload() {
     country: 'Libya', name: 'Test Customer', phone: '0912345678',
     address: 'Tripoli - Test Area', url: 'https://example.com/?gclid=test-gclid',
     sku: 'AS41600', product: 'مضخة نقل السوائل - قطعة واحدة', quantity: 1,
-    total_price: 345, currency: 'LYD',
+    total_price: 399, currency: 'LYD',
     notes: 'Existing note | Attribution: Platform=Google Ads; utm_source=google; gclid=test-gclid'
   };
 }
