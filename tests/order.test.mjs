@@ -6,7 +6,7 @@ const validInput = {
   idempotency_key: '550e8400-e29b-41d4-a716-446655440000',
   package_id: 1,
   upsell: false,
-  upsell_price: 249,
+  upsell_price: 204,
   name: 'Test Customer',
   phone: '0912345678',
   city: 'Tripoli',
@@ -30,7 +30,7 @@ test('prepares a COD order with stable ID, authoritative value, and attribution 
   const second = prepareOrder(validInput, new Date('2026-10-13T10:00:00.000Z'));
   assert.equal(first.orderId, second.orderId);
   assert.equal(first.orderId, createOrderId(validInput.idempotency_key));
-  assert.equal(first.orderTotal, 399);
+  assert.equal(first.orderTotal, 295);
   assert.match(first.sheetPayload.notes, /^Customer note \|/);
   assert.match(first.sheetPayload.notes, /Platform=Google Ads/);
   assert.match(first.sheetPayload.notes, /utm_campaign=demand-gen/);
@@ -52,9 +52,9 @@ test('classifies Meta, Snapchat, Direct, and Unknown without disturbing click ID
 });
 
 test('adds the deployed upsell price to the authoritative order total', () => {
-  const order = prepareOrder({ ...validInput, package_id: 2, upsell: true }, new Date());
-  assert.equal(order.orderTotal, 898);
-  assert.equal(order.quantity, 3);
+  const order = prepareOrder({ ...validInput, package_id: 1, upsell: true }, new Date());
+  assert.equal(order.orderTotal, 499);
+  assert.equal(order.quantity, 2);
 });
 
 test('rejects invalid form data before contacting storage', async () => {

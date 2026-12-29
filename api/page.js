@@ -40,32 +40,32 @@ export default async function handler(req, res) {
     // Make offer economics clearer without changing the design.
     // Since multi-quantity delivery is weaker, copy keeps 1 piece as the safest choice and frames 2/3 pieces for real multi-location need only.
     html = html
-      .replace('<h3>قطعة واحدة</h3><p>مناسبة للسيارة أو البيت</p>', '<h3>قطعة واحدة</h3><p>399 د.ل للقطعة — الاختيار الأسهل للتجربة</p>')
-      .replace('<h3>قطعتين</h3><p>وحدة للسيارة ووحدة للبيت/الورشة</p>', '<h3>قطعتين</h3><p>324.5 د.ل للقطعة — للسيارة + المولد</p>')
-      .replace('<h3>3 قطع</h3><p>اختيار عملي للورشة أو العائلة</p>', '<h3>3 قطع</h3><p>283 د.ل للقطعة — للورشة أو العائلة فقط</p>');
+      .replace('<h3>قطعة واحدة</h3><p>مناسبة للسيارة أو البيت</p>', '<h3>قطعة واحدة</h3><p>295 د.ل للقطعة — الاختيار الأسهل للتجربة</p>')
+      .replace('<h3>قطعتين</h3><p>وحدة للسيارة ووحدة للبيت/الورشة</p>', '<h3>قطعتين</h3><p>249.5 د.ل للقطعة — وفر 91 د.ل</p>')
+      .replace('<h3>3 قطع</h3><p>اختيار عملي للورشة أو العائلة</p>', '<h3>3 قطع</h3><p>233 د.ل للقطعة — وفر 186 د.ل</p>');
 
     // Upsell improvement only: copy, visual styling, and displayed/charged upsell price.
     // This does not touch pixels, Google Sheets, or order submission wiring.
     html = html
-      .replace('const UPSELL_PRICE = 254;', 'const UPSELL_PRICE = 249;')
-      .replace(/254 د\.ل/g, '249 د.ل')
-      .replace(/254 دينار/g, '249 دينار')
+      .replace('const UPSELL_PRICE = 254;', 'const UPSELL_PRICE = 204;')
+      .replace(/254 د\.ل/g, '204 د.ل')
+      .replace(/254 دينار/g, '204 دينار')
       .replace(/توفر 150 دينار/g, 'توفر 150 دينار')
       .replace(/توفر 150 د\.ل/g, 'توفر 150 د.ل')
-      .replace(/مضخة ثانية 254 د\.ل/g, 'مضخة ثانية 249 د.ل')
+      .replace(/مضخة ثانية 254 د\.ل/g, 'مضخة ثانية 204 د.ل')
       .replace('🎁 عرض خاص يظهر مرة واحدة فقط بعد الطلب', '🎁 عرض خاص قبل تجهيز طلبك')
       .replace('بما أنك طلبت الآن، تقدر تضيف مضخة ثانية لنفس الطلب ونفس التوصيل بسعر أقل من سعر القطعة العادي.', 'خلي وحدة في السيارة ووحدة عند المولد أو في الحوش. بدل ما تنقل نفس المضخة كل مرة.')
-      .replace('بدل 399 د.ل — توفر 150 دينار', 'بدل 399 د.ل — وفر 150 د.ل الآن')
-      .replace('نعم، أضف المضخة الثانية بـ 249 د.ل', 'أضف الثانية بـ 249 د.ل')
+      .replace('بدل 399 د.ل — توفر 150 دينار', 'بدل 295 د.ل — وفر 91 د.ل الآن')
+      .replace('نعم، أضف المضخة الثانية بـ 204 د.ل', 'أضف الثانية بـ 204 د.ل')
       .replace('لا شكراً، أرسل طلبي الأصلي فقط', 'لا، قطعة واحدة فقط')
       .replace('إذا سكرت الصفحة، سيتم تسجيل طلبك الأصلي فقط.', 'نفس الطلب ونفس التوصيل.');
 
-    const oldUpsellImage = '<img src="images/8.webp" alt="عرض مضخة ثانية"><h3>أضف مضخة ثانية بـ 249 دينار فقط</h3>';
-    const newUpsellImage = '<img src="images/8.webp" alt="عرض مضخة ثانية"><div class="upsell-chip">🔥 عرض يظهر مرة واحدة</div><h3>أضف مضخة ثانية بـ 249 د.ل فقط</h3>';
+    const oldUpsellImage = '<img src="images/8.webp" alt="عرض مضخة ثانية"><h3>أضف مضخة ثانية بـ 204 دينار فقط</h3>';
+    const newUpsellImage = '<img src="images/8.webp" alt="عرض مضخة ثانية"><div class="upsell-chip">🔥 عرض يظهر مرة واحدة</div><h3>أضف مضخة ثانية بـ 204 د.ل فقط</h3>';
     html = html.replace(oldUpsellImage, newUpsellImage);
 
-    const oldUpsellActions = '<div class="upsell-actions"><button class="upsell-accept" onclick="acceptUpsell()">أضف الثانية بـ 249 د.ل</button><button class="upsell-decline" onclick="declineUpsell()">لا، قطعة واحدة فقط</button></div>';
-    const newUpsellActions = '<ul class="upsell-benefits"><li>للسيارة</li><li>للمولد أو البيت</li><li>نفس التوصيل</li></ul><div class="upsell-actions"><button class="upsell-accept" onclick="acceptUpsell()">أضف الثانية بـ 249 د.ل</button><button class="upsell-decline" onclick="declineUpsell()">لا، قطعة واحدة فقط</button></div>';
+    const oldUpsellActions = '<div class="upsell-actions"><button class="upsell-accept" onclick="acceptUpsell()">أضف الثانية بـ 204 د.ل</button><button class="upsell-decline" onclick="declineUpsell()">لا، قطعة واحدة فقط</button></div>';
+    const newUpsellActions = '<ul class="upsell-benefits"><li>للسيارة</li><li>للمولد أو البيت</li><li>نفس التوصيل</li></ul><div class="upsell-actions"><button class="upsell-accept" onclick="acceptUpsell()">أضف الثانية بـ 204 د.ل</button><button class="upsell-decline" onclick="declineUpsell()">لا، قطعة واحدة فقط</button></div>';
     html = html.replace(oldUpsellActions, newUpsellActions);
 
     const upsellStyle = `
