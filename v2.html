@@ -80,17 +80,8 @@
     .bar i{font-style:normal;color:#ffb27a;padding:0 6px}
     h1{font-size:clamp(27px,8vw,38px);font-weight:900;line-height:1.2;color:#111;text-align:center;padding:12px 0 10px;text-wrap:balance}
     h1 em{font-style:normal;color:var(--deep)}
-    .film{position:relative;border-radius:18px;overflow:hidden;background:#d8cdbf;aspect-ratio:4/3}
-    .film.hero{aspect-ratio:1}
-    .film img,.film video{width:100%;height:100%;object-fit:cover}
-    .vplay{position:absolute;inset:0;width:100%;border:0;background:rgba(0,0,0,.28);display:grid;place-items:center;cursor:pointer}
-    .vplay svg{box-sizing:content-box;padding:17px;border-radius:50%;background:var(--orange);box-shadow:0 6px 20px rgba(0,0,0,.35)}
-    .playing .vplay{background:none}
-    .playing .vplay svg{visibility:hidden}
-    .vcap{position:absolute;inset:auto 0 18px;margin:0 auto;width:fit-content;max-width:90%;background:var(--black);color:#fff;border-radius:10px;padding:5px 14px 3px;font-size:18px;font-weight:900}
-    .vcap:empty{display:none}
-    .vbar{position:absolute;inset:auto 0 0;height:6px;background:rgba(255,255,255,.45)}
-    .vbar i{display:block;height:100%;width:0;background:var(--orange)}
+    .film{position:relative;border-radius:18px;overflow:hidden;background:#d8cdbf;aspect-ratio:1}
+    .film img{width:100%;height:100%;object-fit:cover}
     .offerline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px 10px}
     .now{font-weight:900;font-size:42px;line-height:1;color:#111;white-space:nowrap}
     .now small{font-size:20px}
@@ -174,7 +165,7 @@
   <main>
     <div class="wrap">
       <h1>ما عادش تشفط <em>البنزينة</em> بفمك</h1>
-      <div class="film hero"><img src="/media/pump-hero.webp" width="1080" height="1080" fetchpriority="high" alt="المضخة كاملة: خرطوم 90 سم، أنبوب 43 سم، وزر تشغيل واحد"></div>
+      <div class="film"><img src="/media/pump-hero.webp" width="1080" height="1080" fetchpriority="high" alt="المضخة كاملة: خرطوم 90 سم، أنبوب 43 سم، وزر تشغيل واحد"></div>
       <div class="offerline">
         <div><div class="now">295 <small>د.ل</small></div><div class="was">بدل <s>399 د.ل</s></div></div>
         <div class="cod">تدفع لما توصلك<br>بلا دفع مسبق</div>
@@ -214,9 +205,6 @@
     </div></section>
 
     <div class="wrap">
-      <section class="block"><h2>شوفها كيف تخدم</h2><div class="film"><video id="demo" muted loop playsinline preload="none" poster="/media/pump-demo-poster.webp" aria-label="المضخة تنقل السائل من الجالون بلا شفط بالفم"><source src="/media/pump-demo.mp4" type="video/mp4"></video>
-        <div class="vcap" id="vcap" aria-hidden="true"></div><div class="vbar" aria-hidden="true"><i id="vbar"></i></div>
-        <button class="vplay" id="vplay" type="button" aria-label="شغل الفيديو"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="#111"/></svg></button></div></section>
       <section class="block"><h2>ليش ترتاح معاها؟</h2>
         <div class="vs"><div class="old"><h3>بالطريقة القديمة</h3><ul><li>تشفط بفمك</li><li>ترفع جالون ثقيل</li><li>البنزينة تطيح على الأرض</li></ul></div><div class="new"><h3>بالمضخة</h3><ul><li>زر واحد يخدمها</li><li>الجالون يقعد في الأرض</li><li>تتحكم في التدفق من الفوهة</li></ul></div></div>
       </section>
@@ -322,15 +310,6 @@
     const io=new IntersectionObserver(es=>{es.forEach(x=>seen.set(x.target,x.isIntersecting));bar.classList.toggle('show',![...seen.values()].some(Boolean))});
     [document.querySelector('.offerline + .cta'),$('order'),document.querySelector('.last')].forEach(el=>io.observe(el));
   }
-  const demo=$('demo'),box=demo.parentElement;
-  const CAPS=[[0,'قبل: تشفط بفمك'],[1.5,'توا: تحط الأنبوب في الجالون'],[5.15,'تضغط الزر وهي تنقل وحدها']];
-  let stopped=false;
-  const playDemo=()=>demo.play().catch(()=>{});
-  ['playing','pause'].forEach(n=>demo.addEventListener(n,()=>box.classList.toggle('playing',!demo.paused)));
-  demo.addEventListener('timeupdate',()=>{const t=demo.currentTime;$('vcap').textContent=CAPS.filter(c=>t>=c[0]).pop()[1];$('vbar').style.width=(100*t/(demo.duration||1))+'%'});
-  $('vplay').addEventListener('click',()=>{stopped=!demo.paused;stopped?demo.pause():playDemo()});
-  if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion:reduce)').matches)
-    new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)demo.pause();else if(!stopped)playDemo()}),{threshold:.35}).observe(demo);
 </script>
 </body>
 </html>
