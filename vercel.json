@@ -2,6 +2,7 @@
   "routes": [
     { "src": "/", "dest": "/api/page" },
     { "src": "/index.html", "dest": "/api/page" },
+    { "src": "/v2/?", "dest": "/v2.html" },
     { "src": "/api/(.*)", "dest": "/api/$1" },
     { "src": "/(.*)", "dest": "/$1" }
   ]
