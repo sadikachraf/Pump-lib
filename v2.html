@@ -138,6 +138,11 @@
     .vs .old{background:#f1efed;color:#544e48}
     .vs .new{background:var(--black);color:#fff}
     .vs .new h3{color:#ff9a4d}
+    .steps{list-style:none;display:grid;gap:12px}
+    .steps li{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:center}
+    .steps img{width:132px;height:99px;object-fit:cover;border-radius:12px;border:1px solid var(--border)}
+    .steps b{display:block;font-size:18px;font-weight:900;line-height:1.35}
+    .steps span{font-size:15px;font-weight:700;color:var(--muted)}
     details{border-bottom:1px solid var(--border);padding:13px 0}
     summary{font-weight:800;font-size:17px;cursor:pointer}
     details p{padding-top:7px;font-size:16px;color:#46413c}
@@ -208,8 +213,12 @@
       <section class="block"><h2>ليش ترتاح معاها؟</h2>
         <div class="vs"><div class="old"><h3>بالطريقة القديمة</h3><ul><li>تشفط بفمك</li><li>ترفع جالون ثقيل</li><li>البنزينة تطيح على الأرض</li></ul></div><div class="new"><h3>بالمضخة</h3><ul><li>زر واحد يخدمها</li><li>الجالون يقعد في الأرض</li><li>تتحكم في التدفق من الفوهة</li></ul></div></div>
       </section>
-      <section class="block"><h2>كيف تستعملها</h2><div class="pic"><img src="/media/how-to.webp" width="1000" height="619" loading="lazy" alt="ركّب البطاريات، حط الأنبوب في الجالون، حط الفوهة في الخزان، واضغط زر التشغيل"></div></section>
-      <section class="block"><h2>شن يوصلك في العلبة</h2><div class="pic"><img src="/media/pump-box.webp" width="800" height="800" loading="lazy" alt="المضخة مع الخرطوم والفوهة والعلبة"></div><p class="cap">المضخة والخرطوم والفوهة. البطاريات مش مشمولة: تخدم بـ 2 بطاريات حجم D أو 6 بطاريات AA.</p></section>
+      <section class="block"><h2>كيف تستعملها</h2><ol class="steps">
+        <li><img src="/media/step-1.webp" width="480" height="360" loading="lazy" alt="ركّب البطاريات في راس المضخة"><div><b>1. ركّب البطاريات</b><span>2 بطاريات حجم D أو 6 بطاريات AA</span></div></li>
+        <li><img src="/media/step-2.webp" width="480" height="360" loading="lazy" alt="الفوهة داخل فتحة خزان السيارة"><div><b>2. حط الأنبوب في الجالون</b><span>والفوهة في خزان السيارة أو المولد</span></div></li>
+        <li><img src="/media/step-3.webp" width="480" height="360" loading="lazy" alt="إصبع يضغط زر التشغيل الأحمر"><div><b>3. اضغط الزر الأحمر</b><span>وتحكم في التدفق من الفوهة</span></div></li>
+      </ol></section>
+      <section class="block"><h2>شن يوصلك في العلبة</h2><div class="pic"><img src="/media/pump-box.webp" width="800" height="800" loading="lazy" alt="المضخة مع الخرطوم والفوهة والعلبة"></div><p class="cap">المضخة والخرطوم والفوهة. البطاريات مش مشمولة: تخدم بـ 2 بطاريات حجم D أو 6 بطاريات AA. لون الخرطوم ممكن يختلف (شفاف أو أسود).</p></section>
       <section class="block"><h2>قبل ما تطلب</h2>
         <details><summary>ندفع توا؟</summary><p>لا. تدفع نقداً لما توصلك المضخة.</p></details>
         <details><summary>تنفع للبنزينة والنافطة؟</summary><p>نعم، وللماء والزيوت الخفيفة. استعملها بعيد على النار والشرر.</p></details>
