@@ -29,3 +29,11 @@ test('v2 fires purchase only after the server confirms the order', () => {
   const f = html.slice(html.indexOf('async function finalizeOrder'));
   assert.ok(f.indexOf('await postOrder(payload)') < f.indexOf('firePurchase('));
 });
+
+test('v2 reports the purchase when the order is sent by leaving during the second-pump offer', () => {
+  const f = html.slice(html.indexOf("addEventListener('pagehide'"));
+  assert.ok(f.indexOf('navigator.sendBeacon(ORDER_URL') < f.indexOf('purchaseOnLeave('));
+  const listed = html.match(/META_PIXELS=\[([^\]]+)\]/)[1].match(/\d+/g);
+  const loaded = [...html.matchAll(/fbq\('init','(\d+)'\)/g)].map(m => m[1]);
+  assert.deepEqual(listed, loaded);
+});

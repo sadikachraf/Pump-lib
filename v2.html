@@ -309,10 +309,21 @@
   $('up-yes').addEventListener('click',()=>finalizeOrder(true));
   $('up-no').addEventListener('click',()=>finalizeOrder(false));
 
+  /* fbq may not finish while the page is closing, so this Purchase goes straight to Meta's pixel address with a request that outlives the page. */
+  const META_PIXELS=['778731385018899','1298885441635850','1000479556408931','1880752159918403'];
+  function purchaseOnLeave(p,key){
+    const cookie=n=>(document.cookie.match('(?:^|; )'+n+'=([^;]*)')||[])[1]||'';
+    META_PIXELS.forEach(id=>{try{
+      const q=new URLSearchParams({id,ev:'Purchase',noscript:'1',dl:location.href,ts:String(Date.now()),eid:'purchase_'+key,'cd[value]':p.price,'cd[currency]':'LYD','cd[content_ids]':JSON.stringify([p.sku]),'cd[content_type]':'product','cd[num_items]':p.quantity});
+      ['fbp','fbc'].forEach(n=>{const v=cookie('_'+n);if(v)q.set(n,v)});
+      fetch('https://www.facebook.com/tr?'+q,{mode:'no-cors',credentials:'include',keepalive:true}).catch(()=>{});
+    }catch(e){}});
+  }
+
   /* The customer already confirmed. If they leave while the second-pump offer is open, still send the single order. */
   window.addEventListener('pagehide',()=>{
     if(!pendingOrder||orderSubmitting||orderSent||!navigator.sendBeacon)return;
-    if(navigator.sendBeacon(ORDER_URL,new Blob([JSON.stringify(pendingOrder)],{type:'application/json'}))){orderSent=true;try{sessionStorage.removeItem('sanad_order_idempotency_key')}catch(e){}}
+    if(navigator.sendBeacon(ORDER_URL,new Blob([JSON.stringify(pendingOrder)],{type:'application/json'}))){orderSent=true;purchaseOnLeave(PKGS[currentPkg],pendingOrder.idempotency_key);try{sessionStorage.removeItem('sanad_order_idempotency_key')}catch(e){}}
   });
   window.addEventListener('pageshow',e=>{if(e.persisted&&orderSent&&pendingOrder){pendingOrder=null;showDone(PKGS[currentPkg].price,'')}});
 
