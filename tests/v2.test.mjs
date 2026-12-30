@@ -7,7 +7,7 @@ const html = fs.readFileSync(new URL('../v2.html', import.meta.url), 'utf8');
 
 test('v2 keeps the same pixels, Google tag and conversion label as the main page', () => {
   assert.equal((html.match(/googletagmanager\.com\/gtag\/js/g) || []).length, 1);
-  for (const pixel of ['778731385018899', '1298885441635850', '1000479556408931']) {
+  for (const pixel of ['778731385018899', '1298885441635850', '1000479556408931', '1880752159918403']) {
     assert.match(html, new RegExp(`fbq\\('init','${pixel}'\\)`));
   }
   assert.match(html, /AW-17684707346\/zU8ACJ-ZoZodEJLw3PBB/);

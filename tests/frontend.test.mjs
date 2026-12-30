@@ -14,7 +14,7 @@ test('runtime page loader fetches the exact deployed Git commit', () => {
 test('installs one Google Ads tag and preserves all existing Meta pixels', () => {
   assert.equal((html.match(/googletagmanager\.com\/gtag\/js/g) || []).length, 1);
   assert.match(html, /gtag\('config', 'AW-17684707346'\)/);
-  for (const pixel of ['778731385018899', '1298885441635850', '1000479556408931']) {
+  for (const pixel of ['778731385018899', '1298885441635850', '1000479556408931', '1880752159918403']) {
     assert.match(html, new RegExp(`fbq\\('init','${pixel}'\\)`));
   }
 });
